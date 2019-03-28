@@ -110,6 +110,6 @@ On realm edition if there is a password field and this is empty, the password is
 
 ## Unresolved Issues
 
-Use PAM4J library for delegating authentication to the underlying unix OS. This would allow to have RStudio (free version) and agate sharing the same user registry (whether an alternate solution would be to make PAM delegate authentication to LDAP...). See [shiro-libpam4j](https://github.com/ymarcon/shiro-libpam4j).
+Use PAM4J library for delegating authentication to the underlying unix OS. This would allow to have RStudio (free version) and Agate sharing the same user registry (although an alternate solution would be to make PAM delegate authentication to LDAP...). See [shiro-libpam4j](https://github.com/ymarcon/shiro-libpam4j).
 
 Use Open ID Connect to sign up (retrieve user profile to pre-fill the user form) and to sign in (using the access/id tokens that would have been stored after sign up? (what happen when these are expiring?)).
