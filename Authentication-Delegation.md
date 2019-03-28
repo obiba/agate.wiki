@@ -65,7 +65,7 @@ A realm definition must have at least the properties:
 
 On realm definition delete action, Agate must verify that there are no users attached to this realm (otherwise they would not be able to login).
 
-#### Sign up process
+#### Sign up Process
 
 On sign up, user can select a realm to which he/she will be authenticated.
 
@@ -79,7 +79,29 @@ It should be possible for the administrator (not the user owning the profile) to
 
 ### UI Mockups
 
-Realm forms are straightforward.
+#### Realm List
+
+Realm list should provide the following information:
+
+* name (the unique identifier of the realm)
+* type (LDAP, ActiveDirectory, SQL)
+
+#### Realm Page
+
+Realm page should expose:
+
+* the realm detailed information (no password display)
+* the list of the user names in this realm as links to their respective user profile page
+
+From this page it should be possible to switch the activity (active/inactive) of a realm using a toggle button (confirmation popup, warn administrator when there are users in this realm).
+
+#### Realm Form
+
+Realm forms are straightforward. A good option would be to use schema-form to make the creation/update form and to store the JSON representation of a specific realm instance.
+
+On realm creation, its activity flag is set to *inactive*. The groups are also to be added afterwards in the realm page.
+
+On realm edition if there is a password field and this is empty, the password is not changed (correct behavior or password should be always provided?).
 
 ## Test/Demo Plan
 
