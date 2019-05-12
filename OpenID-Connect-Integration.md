@@ -46,8 +46,6 @@ The purpose of this feature is to enable authentication delegation to an OpenID 
 
 [Sign in swim lanes](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
 
-![signin](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
-
 #### Domain
 
 #### Web Services
