@@ -48,7 +48,28 @@ The purpose of this feature is to use OpenID Connect User Info object to prepare
 
 | Entry Point             | Description                    |
 | ----------------------- | ------------------------------ |
-| /auth/signup/<provider> | Sign up using user info extracted from **provider**. This provider will also be used as the signin realm of the created user |
+| ``/auth/signup/<provider>[?redirect=<redirect_url>[&error=<redirect_url>]]`` | Sign up using user info extracted from **provider**. This provider will also be used as the signin realm of the created user |
+| ``/auth/callback/<provider>?action=signup`` | Handle signup callback (after login has been performed against **provider**). |
+
+The callback filter will perform the following workflow:
+
+* identify the **provider** from the callback URL,
+* get the provider's configuration (``OICDConfiguration``) to start the OpenID Connect dance:
+  * get authorization access token,
+  * get ID token,
+  * verify the ID token signature,
+  * get user info.
+* on success:
+  * find there is no user in Agate with same username/email,
+  * prepare a Agate user JSON object:
+    * map the user info's claims to user profile attributes,
+    * apply the groups defined in the ``OIDCConfiguration`` (+ group mapping if there are provider's ones that are returned?),
+    * associate user to provider's realm.
+  * prepare the servlet response:
+    * set the redirect URL (either the one specified on signin entry point or the default one),
+    * set the user JSON object as a cookie so that the client can prefill the signup form.
+* on failure (for any reason, can be during OIDC flow or at Agate's user validation):
+  * redirect to provided (or default) error URL with a meaningful error message code in the query param.
 
 #### UI Mockups
 
@@ -69,7 +90,7 @@ The purpose of this feature is to enable authentication delegation to an OpenID 
 | Entry Point             | Description                    |
 | ----------------------- | ------------------------------ |
 | ``/auth/signin/<provider>[?redirect=<redirect_url>[&error=<redirect_url>]]`` | Redirect user to **provider**'s login form, with callback parameter. Register the final redirect after callback is successful or not. |
-| ``/auth/callback/<provider>[?action=signin]`` | Handle signin callback (after login has been performed against **provider**). |
+| ``/auth/callback/<provider>[?action=signin]`` | Handle signin callback (after login has been performed against **provider**). Signin callback is the default action. |
 
 The callback filter will perform the following workflow:
 
