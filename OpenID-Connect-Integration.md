@@ -40,7 +40,7 @@ The OIDC providers are to be configured in Agate. These will be persisted in the
 
 #### Domain
 
-The [OIDCConfiguration class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfiguration.java) will handle the provider's configuration. Can be extended as needed, especially for enabling the associated realm.
+The [OIDCConfiguration class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfiguration.java) will handle the provider's configuration. Can be extended as needed, especially for enabling or not the associated realm.
 
 The [OIDCConfigurationProvider class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfigurationProvider.java) is to be implemented (will be the configuration manager service).
 
@@ -69,6 +69,10 @@ The purpose of this feature is to use OpenID Connect User Info object to prepare
 [Sign up swim lanes](https://drive.google.com/file/d/16tVa9p01IeWQT1lv5eQs0FE7zrOxixWz/view?usp=sharing)
 
 #### Domain
+
+Signup filter will be based on [OIDCLoginFilter class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/web/filter/OIDCLoginFilter.java).
+
+Callback filter will be based on [OIDCCallbackFilter class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/web/filter/OIDCCallbackFilter.java).
 
 #### Entry Points
 
@@ -110,6 +114,10 @@ The purpose of this feature is to enable authentication delegation to an OpenID 
 [Sign in swim lanes](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
 
 #### Domain
+
+Signin filter will be based on [OIDCLoginFilter class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/web/filter/OIDCLoginFilter.java).
+
+Callback filter will be based on [OIDCCallbackFilter class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/web/filter/OIDCCallbackFilter.java).
 
 #### Entry Points
 
