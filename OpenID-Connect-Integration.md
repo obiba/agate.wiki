@@ -42,6 +42,12 @@ There are number of base functionalities (domain, OpenID Connect processing and 
 
 The purpose of this feature is to enable authentication delegation to an OpenID Connect provider. Just like with the other authentication delegates, the user profile MUST exist in Agate (delegated authentication success is not enough). See **Sign up with ...** section.
 
+#### Diagrams
+
+[Sign in swim lanes](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
+
+![signin](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
+
 #### Domain
 
 #### Web Services
@@ -52,7 +58,7 @@ The purpose of this feature is to enable authentication delegation to an OpenID 
 
 The purpose of this feature is to use OpenID Connect User Info object to prepare the user sign up: the Agate user profile form will be prefilled (most probably there will be missing Agate specific user attributes, thus the form is still to be displayed (or is it a configuration option?)).
 
-#### Diagram
+#### Diagrams
 
 [Sign up swim lanes](https://drive.google.com/file/d/16tVa9p01IeWQT1lv5eQs0FE7zrOxixWz/view?usp=sharing)
 
