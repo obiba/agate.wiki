@@ -58,8 +58,7 @@ For each OIDC configuration registered, there is a Shiro Realm to be added.
 
 #### UI Mockups
 
-In Administration section, add OpenID Connect providers management page(s).
-...
+In Administration section, add OpenID Connect providers management page(s)...
 
 ### Sign up with ...
 
