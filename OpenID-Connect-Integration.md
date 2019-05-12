@@ -40,7 +40,7 @@ The OIDC providers are to be configured in Agate. These will be persisted in the
 
 #### Domain
 
-The [OIDCConfiguration class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfiguration.java) will handle the provider's configuration. Can be extended as needed, especially for enabling the associated realm and defining a redirect URL on success and failure.
+The [OIDCConfiguration class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfiguration.java) will handle the provider's configuration. Can be extended as needed, especially for enabling the associated realm.
 
 The [OIDCConfigurationProvider class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfigurationProvider.java) is to be implemented (will be the configuration manager service).
 
