@@ -12,7 +12,8 @@ Integrate with institution's existing ID providers which most likely support Ope
 
 * [Keycloak](https://www.keycloak.org/)
 * [gluu](https://www.gluu.org/) ?
-* [ORCID sandbox](https://sandbox.orcid.org/), see [Getting started with your ORCID integration](https://members.orcid.org/api/getting-started) and the [ORCID OpenID Connect API documentation](https://github.com/ORCID/ORCID-Source/blob/master/orcid-web/ORCID_AUTH_WITH_OPENID_CONNECT.md).
+* [ORCID sandbox](https://sandbox.orcid.org/), see [Getting started with your ORCID integration](https://members.orcid.org/api/getting-started) and the [ORCID OpenID Connect API documentation](https://github.com/ORCID/ORCID-Source/blob/master/orcid-web/ORCID_AUTH_WITH_OPENID_CONNECT.md),
+* [GitHub](https://github.com) (as some data harmonization work happens on GitHub).
 
 ## User Stories
 
