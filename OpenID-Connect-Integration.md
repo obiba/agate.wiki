@@ -65,5 +65,6 @@ The purpose of this feature is to use OpenID Connect User Info object to prepare
 
 ## Unresolved Issues
 
-*This should highlight any issues that should be addressed in further specifications, and not problems with the specification itself; since any
-specification with problems cannot be approved.*
+### OAuth in R
+
+It would be nice to support OAuth access in the R API of OBiBa tools, to avoid username/password usage. This is also an OAuth use case: authorizing application (Opal, Agate, Mica) resources access on behalf of a user to an application (the R script).
