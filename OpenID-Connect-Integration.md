@@ -34,6 +34,33 @@ Implementing these features will affect:
 
 There are number of base functionalities (domain, OpenID Connect processing and servlet filters) that are already available in [obiba-oidc](https://github.com/obiba/obiba-commons/tree/master/obiba-oidc). See usage of this library in Opal.
 
+### OpenID Connect Providers Configuration
+
+The OIDC providers are to be configured in Agate. These will be persisted in the Mongo database.
+
+#### Domain
+
+The [OIDCConfiguration class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfiguration.java) will handle the provider's configuration. Can be extended as needed, especially for enabling the associated realm.
+
+The [OIDCConfigurationProvider class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfigurationProvider.java) is to be implemented (will be the configuration manager service).
+
+For each OIDC configuration registered, there is a Shiro Realm to be added.
+
+#### Web Services
+
+| REST Web Service        | Description                    |
+| ----------------------- | ------------------------------ |
+| ``GET /auth/providers``     | List the OIDC providers. |
+| ``POST /auth/providers``     | Add a OIDC provider, creates a Shiro realm. |
+| ``GET /auth/provider/<name>`` | Get a specific OIDC provider. |
+| ``DELETE /auth/provider<name>`` | Delete the OIDC provider, after ensuring there are no user's for this realm. |
+| ``PUT /auth/provider/<name>`` | Update a specific OIDC provider. |
+
+#### UI Mockups
+
+In Administration section, add OpenID Connect providers management page(s).
+...
+
 ### Sign up with ...
 
 The purpose of this feature is to use OpenID Connect User Info object to prepare the user sign up: the Agate user profile form will be prefilled (most probably there will be missing Agate specific user attributes, thus the form is still to be displayed (or is it a configuration option?)).
