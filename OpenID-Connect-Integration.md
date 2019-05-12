@@ -34,20 +34,6 @@ Implementing these features will affect:
 
 There are number of base functionalities (domain, OpenID Connect processing and servlet filters) that are already available in [obiba-oidc](https://github.com/obiba/obiba-commons/tree/master/obiba-oidc). See usage of this library in Opal.
 
-### Sign in with ...
-
-The purpose of this feature is to enable authentication delegation to an OpenID Connect provider. Just like with the other authentication delegates, the user profile MUST exist in Agate (delegated authentication success is not enough). See **Sign up with ...** section.
-
-#### Diagrams
-
-[Sign in swim lanes](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
-
-#### Domain
-
-#### Web Services
-
-#### UI Mockups
-
 ### Sign up with ...
 
 The purpose of this feature is to use OpenID Connect User Info object to prepare the user sign up: the Agate user profile form will be prefilled (most probably there will be missing Agate specific user attributes, thus the form is still to be displayed (or is it a configuration option?)).
@@ -58,9 +44,54 @@ The purpose of this feature is to use OpenID Connect User Info object to prepare
 
 #### Domain
 
-#### Web Services
+#### Entry Points
+
+| Entry Point             | Description                    |
+| ----------------------- | ------------------------------ |
+| /auth/signup/<provider> | Sign up using user info extracted from **provider**. This provider will also be used as the signin realm of the created user |
 
 #### UI Mockups
+
+The signup entry point is accessed from Drupal's or Agate's signup page. The list of provider's is to be retrieved from a Agate public web service (``/ws/auth/providers``).
+
+### Sign in with ...
+
+The purpose of this feature is to enable authentication delegation to an OpenID Connect provider. Just like with the other authentication delegates, the user profile MUST exist in Agate (delegated authentication success is not enough). See **Sign up with ...** section.
+
+#### Diagrams
+
+[Sign in swim lanes](https://drive.google.com/file/d/1zG43U1WZefoQR4odnSgm0QhPRPh53aBl/view?usp=sharing)
+
+#### Domain
+
+#### Entry Points
+
+| Entry Point             | Description                    |
+| ----------------------- | ------------------------------ |
+| ``/auth/signin/<provider>[?redirect=<redirect_url>[&error=<redirect_url>]]`` | Redirect user to **provider**'s login form, with callback parameter. Register the final redirect after callback is successful or not. |
+| ``/auth/callback/<provider>[?action=signin]`` | Handle signin callback (after login has been performed against **provider**). |
+
+The callback filter will perform the following workflow:
+
+* identify the **provider** from the callback URL,
+* get the provider's configuration (``OICDConfiguration``) to start the OpenID Connect dance:
+  * get authorization access token,
+  * get ID token,
+  * verify the ID token signature.
+* on success:
+  * find the corresponding Agate's user,
+  * check the user is enabled,
+  * check user realm is the provider's one,
+  * create a OBiBa session,
+  * prepare the servlet response:
+    * set the redirect URL (either the one specified on signin entry point or the default one),
+    * set the OBiBa session's ticket as a cookie.
+* on failure (for any reason, can be during OIDC flow or at Agate's user validation):
+  * redirect to provided (or default) error URL with a meaningful error message code in the query param.
+
+#### UI Mockups
+
+The signin entry point is accessed from Drupal's or Mica's signin page. The list of provider's is to be retrieved from a Agate public web service (``/ws/auth/providers``).
 
 ### Agate OpenID Connect API
 
