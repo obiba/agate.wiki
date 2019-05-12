@@ -36,7 +36,7 @@ Implementing these features will affect:
 
 ### OBiBa Commons
 
-There are number of base functionalities (domain, OepnID Connect processing and servlet filters) that are already available in [obiba-oidc](https://github.com/obiba/obiba-commons/tree/master/obiba-oidc). See usage of this library in Opal.
+There are number of base functionalities (domain, OpenID Connect processing and servlet filters) that are already available in [obiba-oidc](https://github.com/obiba/obiba-commons/tree/master/obiba-oidc). See usage of this library in Opal.
 
 ### Sign in with ...
 
