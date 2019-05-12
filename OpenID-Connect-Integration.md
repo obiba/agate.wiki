@@ -52,6 +52,10 @@ The purpose of this feature is to enable authentication delegation to an OpenID 
 
 The purpose of this feature is to use OpenID Connect User Info object to prepare the user sign up: the Agate user profile form will be prefilled (most probably there will be missing Agate specific user attributes, thus the form is still to be displayed (or is it a configuration option?)).
 
+#### Diagram
+
+[Sign up swim lanes](https://drive.google.com/file/d/16tVa9p01IeWQT1lv5eQs0FE7zrOxixWz/view?usp=sharing)
+
 #### Domain
 
 #### Web Services
