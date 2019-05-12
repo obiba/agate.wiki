@@ -8,12 +8,7 @@
 
 ## Rational
 
-Integrate with institution's existing ID providers which most likely support OpenID Connect. The testing will be done with:
-
-* [Keycloak](https://www.keycloak.org/)
-* [gluu](https://www.gluu.org/) ?
-* [ORCID sandbox](https://sandbox.orcid.org/), see [Getting started with your ORCID integration](https://members.orcid.org/api/getting-started) and the [ORCID OpenID Connect API documentation](https://github.com/ORCID/ORCID-Source/blob/master/orcid-web/ORCID_AUTH_WITH_OPENID_CONNECT.md),
-* [GitHub](https://github.com) (as some data harmonization work happens on GitHub).
+Integrate with institution's existing ID providers which most likely support OpenID Connect. 
 
 ## User Stories
 
@@ -67,10 +62,20 @@ The purpose of this feature is to use OpenID Connect User Info object to prepare
 
 #### UI Mockups
 
+### Agate OpenID Connect API
+
+Complete API by implementing [metadata discovery](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata) (simplifies the client configuration) and [JSON web keys](https://auth0.com/docs/jwks) (enable JWT object signature verification) web services.
 
 ## Test/Demo Plan
 
-*How can the feature be tested or demonstrated. It is important to describe this in fairly great details so anyone can perform the demo or test.*
+The testing will be done with:
+
+* [Keycloak](https://www.keycloak.org/)
+* [gluu](https://www.gluu.org/) ?
+* [ORCID sandbox](https://sandbox.orcid.org/), see [Getting started with your ORCID integration](https://members.orcid.org/api/getting-started) and the [ORCID OpenID Connect API documentation](https://github.com/ORCID/ORCID-Source/blob/master/orcid-web/ORCID_AUTH_WITH_OPENID_CONNECT.md),
+* [GitHub](https://github.com) (as some data harmonization work happens on GitHub).
+
+It should also be possible for Opal to connect to Agate as an external OpenID Connect provider. This would allow to test the OpenID Connect API of Agate.
 
 ## Unresolved Issues
 
