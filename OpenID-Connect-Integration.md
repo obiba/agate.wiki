@@ -105,6 +105,9 @@ The signup entry point is accessed from Drupal's or Agate's signup page. The lis
 
 [[/images/signup.png|Sign up]]
 
+When a **Sign up with...** button is selected, the OIDC danse is started with the selected provider. The purpose of this phase is to prefill the signup form with the information that is retrieved from the User Info object. **No user profile is created at this stage**. On callback success, the user is redirected to a registration completion page (new page). On submission of the form the user profile will be created, associated to the OIDC provider's realm.
+
+[[/images/completesignup.png|Complete sign up]]
 
 ### Sign in with ...
 
