@@ -50,11 +50,9 @@ For each OIDC configuration registered, there is a Shiro Realm to be added. When
 
 | REST Web Service        | Description                    |
 | ----------------------- | ------------------------------ |
-| ``GET /auth/providers``     | List the OIDC providers. |
-| ``POST /auth/providers``     | Add a OIDC provider, creates a Shiro realm. |
-| ``GET /auth/provider/<name>`` | Get a specific OIDC provider. |
-| ``DELETE /auth/provider<name>`` | Delete the OIDC provider, after ensuring there are no user's for this realm. |
-| ``PUT /auth/provider/<name>`` | Update a specific OIDC provider. |
+| ``GET /auth/providers``     | List the OIDC providers summary, to be used by application clients. |
+
+The web services to be used when managing a OIDC provider configuration are the ones for administrating alternate realms. OIDC configuration is a part of the OIDC-based realm entity.
 
 #### UI Mockups
 
