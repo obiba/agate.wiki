@@ -152,6 +152,8 @@ The callback filter will perform the following workflow:
 
 The signin entry point is accessed from Drupal's or Mica's signin page. The list of provider's is to be retrieved from a Agate public web service (``/ws/auth/providers``).
 
+[[/images/signin.png|Sign in]]
+
 ### Agate OpenID Connect API
 
 Complete API by implementing [metadata discovery](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata) (simplifies the client configuration) and [JSON web keys](https://auth0.com/docs/jwks) (enable JWT object signature verification) web services.
