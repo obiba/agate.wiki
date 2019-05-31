@@ -8,7 +8,7 @@
 
 ## Rational
 
-Integrate with institution's existing ID providers which most likely support OpenID Connect. 
+Integrate with institution's existing ID providers which most likely support OpenID Connect.
 
 ## User Stories
 
@@ -26,7 +26,7 @@ Implementing these features will affect:
 
 * Agate: sign in/sign up web services and pages,
 * Mica: sign in page,
-* Drupal/Agate module: sign in and sign up pages. 
+* Drupal/Agate module: sign in and sign up pages.
 
 ## Design and Implementation Plan
 
@@ -102,6 +102,9 @@ The callback filter will perform the following workflow:
 #### UI Mockups
 
 The signup entry point is accessed from Drupal's or Agate's signup page. The list of provider's is to be retrieved from a Agate public web service (``/ws/auth/providers``).
+
+[[/images/signup.png|Sign up]]
+
 
 ### Sign in with ...
 
