@@ -44,7 +44,7 @@ The [OIDCConfiguration class](https://github.com/obiba/obiba-commons/blob/master
 
 The [OIDCConfigurationProvider class](https://github.com/obiba/obiba-commons/blob/master/obiba-oidc/src/main/java/org/obiba/oidc/OIDCConfigurationProvider.java) is to be implemented (will be the configuration manager service).
 
-For each OIDC configuration registered, there is a Shiro Realm to be added.
+For each OIDC configuration registered, there is a Shiro Realm to be added. When a OIDC configuration is removed, the corresponding Shiro realm is to be removed as well (and associated users will be deactivated).
 
 #### Web Services
 
