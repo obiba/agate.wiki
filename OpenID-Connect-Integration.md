@@ -16,9 +16,9 @@ Integrate with institution's existing ID providers which most likely support Ope
 
 | #   | Who           | What          | How           | Result        |
 | --- | ------------- | ------------- | ------------- | ------------- |
-| 1   |               |               |               |               |
-| 2   |               |               |               |               |
-| ... |               |               |               |               |
+| 1   | administrator | creates a realm based on a OIDC provider | by creating a new realm of type OpenID connect | A new realm is added |
+| 2   | user  | signup using OIDC | by authenticating in selected OIDC provider | New user profile is filled with information extracted from OIDC user info |
+| ... | user  | signin with OIDC | by authenticating in selected OIDC provider | User gets authenticated in Agate |
 
 ## Scope
 
